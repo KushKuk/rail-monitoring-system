@@ -191,7 +191,7 @@ export default function Dashboard() {
                 <Card className="sm:col-span-2">
                   <CardHeader className="pb-3">
                     <CardTitle className="font-headline">Indian Railways Track Monitoring</CardTitle>
-                    <CardDescription className="max-w-lg text-balance leading-relaxed">
+                    <CardDescription className="text-balance leading-relaxed">
                       Interactive heatmap of anomaly risk across the Indian Railways network.
                     </CardDescription>
                   </CardHeader>
@@ -318,3 +318,5 @@ export default function Dashboard() {
     </SidebarProvider>
   );
 }
+
+    

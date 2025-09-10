@@ -41,17 +41,13 @@ import {
   TableRow,
 } from '@/components/ui/table';
 
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from '@/components/ui/tooltip';
-
 import { alerts, trackPoints } from '@/lib/mock-data';
 import { cn } from '@/lib/utils';
 import { formatDistanceToNow } from 'date-fns';
 import { LiveFeedCard } from '@/components/dashboard/live-feed-card';
+import { InteractiveMap } from '@/components/dashboard/interactive-map';
+import 'leaflet/dist/leaflet.css';
+
 
 export const metadata: Metadata = {
   title: 'TrackVision - Dashboard',
@@ -117,39 +113,7 @@ export default function Dashboard() {
                 </CardHeader>
                 <CardContent>
                   <div className="relative aspect-square w-full">
-                    <Image
-                      src="https://picsum.photos/seed/india-railway-network/800/800"
-                      alt="Indian Railways Network Map"
-                      fill
-                      className="object-cover rounded-md"
-                      data-ai-hint="india railway map"
-                    />
-                    {trackPoints.map((point) => {
-                      const riskHue = 120 - (point.riskLevel * 120); // 0 (red) to 120 (green)
-                      const riskColor = `hsl(${riskHue}, 80%, 50%)`;
-                      return (
-                        <TooltipProvider key={point.id}>
-                          <Tooltip>
-                            <TooltipTrigger asChild>
-                              <Link href={`/dashboard/track/${point.id}`}>
-                                <span
-                                  className={cn(
-                                    'absolute h-3 w-3 rounded-full -translate-x-1/2 -translate-y-1/2 cursor-pointer transition-transform hover:scale-150',
-                                    point.riskLevel > 0.8 && 'pulse-risk-high'
-                                  )}
-                                  style={{ left: point.mapPosition.x, top: point.mapPosition.y, backgroundColor: riskColor, boxShadow: `0 0 10px 2px ${riskColor}` }}
-                                  aria-label={`Track point ${point.name} with risk level ${point.riskLevel}`}
-                                ></span>
-                              </Link>
-                            </TooltipTrigger>
-                            <TooltipContent>
-                              <p className="font-semibold">{point.name}</p>
-                              <p>Risk Level: {(point.riskLevel * 100).toFixed(0)}%</p>
-                            </TooltipContent>
-                          </Tooltip>
-                        </TooltipProvider>
-                      );
-                    })}
+                    <InteractiveMap trackPoints={trackPoints} />
                   </div>
                 </CardContent>
               </Card>

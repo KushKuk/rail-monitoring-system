@@ -62,6 +62,7 @@ import { alerts, trackPoints } from '@/lib/mock-data';
 import { cn } from '@/lib/utils';
 import { formatDistanceToNow } from 'date-fns';
 import { LiveFeedCard } from '@/components/dashboard/live-feed-card';
+import { IndiaMap } from '@/components/icons';
 
 export const metadata: Metadata = {
   title: 'TrackVision - Dashboard',
@@ -190,19 +191,13 @@ export default function Dashboard() {
                 <Card className="sm:col-span-2">
                   <CardHeader className="pb-3">
                     <CardTitle className="font-headline">Indian Railways Track Monitoring</CardTitle>
-                    <CardDescription className="text-balance leading-relaxed">
+                    <CardDescription className="max-w-lg text-balance leading-relaxed">
                       Interactive heatmap of anomaly risk across the Indian Railways network.
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
                     <div className="relative aspect-square w-full">
-                       <Image
-                        src="https://picsum.photos/seed/railmap/800/800"
-                        alt="Indian Railway Map"
-                        layout="fill"
-                        objectFit="contain"
-                        data-ai-hint="railway map"
-                      />
+                      <IndiaMap className="w-full h-full text-muted-foreground/20 fill-current" />
                       {trackPoints.map((point) => {
                         const riskHue = 120 - (point.riskLevel * 120); // 0 (red) to 120 (green)
                         const riskColor = `hsl(${riskHue}, 80%, 50%)`;
@@ -213,10 +208,10 @@ export default function Dashboard() {
                                 <Link href={`/dashboard/track/${point.id}`}>
                                   <span
                                     className={cn(
-                                      'absolute h-4 w-4 rounded-full -translate-x-1/2 -translate-y-1/2 cursor-pointer transition-transform hover:scale-125',
+                                      'absolute h-3 w-3 rounded-full -translate-x-1/2 -translate-y-1/2 cursor-pointer transition-transform hover:scale-150',
                                       point.riskLevel > 0.8 && 'pulse-risk-high'
                                     )}
-                                    style={{ left: point.mapPosition.x, top: point.mapPosition.y, backgroundColor: riskColor, boxShadow: `0 0 12px 3px ${riskColor}` }}
+                                    style={{ left: point.mapPosition.x, top: point.mapPosition.y, backgroundColor: riskColor, boxShadow: `0 0 10px 2px ${riskColor}` }}
                                     aria-label={`Track point ${point.name} with risk level ${point.riskLevel}`}
                                   ></span>
                                 </Link>
@@ -252,7 +247,7 @@ export default function Dashboard() {
                     <CardTitle className="text-4xl font-headline">
                       {trackPoints.filter(p => p.riskLevel > 0.8).length}
                     </CardTitle>
-                  </CardHeader>
+                  </Header>
                   <CardContent>
                     <div className="text-xs text-muted-foreground">
                       +2 from last month

@@ -62,7 +62,10 @@ export function SensorDataChart({ trackPoint, sensors, initialSensorId }: Sensor
                   borderRadius: 'var(--radius)',
                 }}
                 labelStyle={{ fontWeight: 'bold' }}
-                 formatter={(value, name) => [`${value} ${selectedSensor?.unit}`, name === 'value' ? 'Actual' : 'Expected']}
+                 formatter={(value, name) => {
+                    const displayName = name === 'value' ? 'Actual' : 'Expected';
+                    return [`${value} ${selectedSensor?.unit}`, displayName];
+                  }}
               />
               <Legend />
               <Line dataKey="value" name="Actual" stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 4 }} />

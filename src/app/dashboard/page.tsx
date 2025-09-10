@@ -1,3 +1,5 @@
+'use client';
+
 import Link from 'next/link';
 import {
   Activity,
@@ -45,14 +47,13 @@ import { alerts, trackPoints } from '@/lib/mock-data';
 import { cn } from '@/lib/utils';
 import { formatDistanceToNow } from 'date-fns';
 import { LiveFeedCard } from '@/components/dashboard/live-feed-card';
-import { InteractiveMap } from '@/components/dashboard/interactive-map';
+import dynamic from 'next/dynamic';
 import 'leaflet/dist/leaflet.css';
 
-
-export const metadata: Metadata = {
-  title: 'TrackVision - Dashboard',
-  description: 'Indian Railways Track Monitoring Dashboard',
-};
+const InteractiveMap = dynamic(() => import('@/components/dashboard/interactive-map').then(mod => mod.InteractiveMap), {
+  ssr: false,
+  loading: () => <div className="w-full h-full bg-muted animate-pulse"></div>,
+});
 
 export default function Dashboard() {
   return (

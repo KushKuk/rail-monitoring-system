@@ -35,10 +35,6 @@ const createRiskIcon = (riskLevel: number) => {
 export function InteractiveMap({ trackPoints }: InteractiveMapProps) {
     const router = useRouter();
 
-  if (typeof window === 'undefined') {
-    return <div className="w-full h-full bg-muted animate-pulse"></div>;
-  }
-
   return (
     <MapContainer center={[22.5, 82.5]} zoom={5} scrollWheelZoom={true} className="w-full h-full rounded-md">
       <TileLayer

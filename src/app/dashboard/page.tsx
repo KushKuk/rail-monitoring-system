@@ -10,7 +10,6 @@ import {
   Users2,
   Zap,
 } from 'lucide-react';
-import type { Metadata } from 'next';
 import Image from 'next/image';
 import {
   DropdownMenu,
@@ -49,6 +48,7 @@ import { formatDistanceToNow } from 'date-fns';
 import { LiveFeedCard } from '@/components/dashboard/live-feed-card';
 import dynamic from 'next/dynamic';
 import 'leaflet/dist/leaflet.css';
+import { useEffect, useState } from 'react';
 
 const InteractiveMap = dynamic(() => import('@/components/dashboard/interactive-map').then(mod => mod.InteractiveMap), {
   ssr: false,
@@ -56,6 +56,13 @@ const InteractiveMap = dynamic(() => import('@/components/dashboard/interactive-
 });
 
 export default function Dashboard() {
+  const [isClient, setIsClient] = useState(false)
+
+  useEffect(() => {
+    setIsClient(true)
+  }, [])
+
+
   return (
     <div className="flex min-h-screen w-full flex-col bg-muted/40">
       <div className="flex flex-col sm:gap-4 sm:py-4">
@@ -114,7 +121,7 @@ export default function Dashboard() {
                 </CardHeader>
                 <CardContent>
                   <div className="relative aspect-square w-full">
-                    <InteractiveMap trackPoints={trackPoints} />
+                    {isClient && <InteractiveMap trackPoints={trackPoints} />}
                   </div>
                 </CardContent>
               </Card>

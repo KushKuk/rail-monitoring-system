@@ -58,7 +58,6 @@ import {
   SidebarProvider,
 } from '@/components/ui/sidebar';
 
-import { IndiaMap } from '@/components/icons';
 import { alerts, trackPoints } from '@/lib/mock-data';
 import { cn } from '@/lib/utils';
 import { formatDistanceToNow } from 'date-fns';
@@ -108,7 +107,7 @@ export default function Dashboard() {
             </SidebarMenu>
           </SidebarContent>
         </Sidebar>
-        <div className="flex flex-col sm:gap-4 sm:py-4 sm:pl-[var(--sidebar-width-icon)] group-data-[sidebar-state=expanded]/sidebar-wrapper:sm:pl-[var(--sidebar-width)] transition-all duration-200 ease-in-out">
+        <div className="flex flex-col sm:gap-4 sm:py-4 sm:pl-14 group-data-[sidebar-state=expanded]/sidebar-wrapper:sm:pl-64 transition-all duration-200 ease-in-out">
           <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
             <Sheet>
               <SheetTrigger asChild>
@@ -197,7 +196,13 @@ export default function Dashboard() {
                   </CardHeader>
                   <CardContent>
                     <div className="relative aspect-square w-full">
-                      <IndiaMap className="h-full w-full fill-muted stroke-muted-foreground/30" />
+                       <Image
+                        src="https://picsum.photos/seed/railmap/800/800"
+                        alt="Indian Railway Map"
+                        layout="fill"
+                        objectFit="contain"
+                        data-ai-hint="railway map"
+                      />
                       {trackPoints.map((point) => {
                         const riskHue = 120 - (point.riskLevel * 120); // 0 (red) to 120 (green)
                         const riskColor = `hsl(${riskHue}, 80%, 50%)`;

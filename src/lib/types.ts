@@ -7,6 +7,7 @@ export interface Sensor {
 export interface SensorReading {
   timestamp: string; // e.g., "Jan", "Feb"
   value: number;
+  expected?: number;
 }
 
 export interface TrackPoint {

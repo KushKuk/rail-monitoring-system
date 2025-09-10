@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip as RechartsTooltip, XAxis, YAxis } from 'recharts';
+import { Line, LineChart, CartesianGrid, ResponsiveContainer, Tooltip as RechartsTooltip, XAxis, YAxis, Legend } from 'recharts';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import type { Sensor, TrackPoint } from '@/lib/types';
@@ -38,7 +38,7 @@ export function SensorDataChart({ trackPoint, sensors, initialSensorId }: Sensor
       <CardContent>
         <div className="h-[300px]">
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={sensorHistory}>
+            <LineChart data={sensorHistory}>
               <CartesianGrid strokeDasharray="3 3" vertical={false} />
               <XAxis
                 dataKey="timestamp"
@@ -62,10 +62,12 @@ export function SensorDataChart({ trackPoint, sensors, initialSensorId }: Sensor
                   borderRadius: 'var(--radius)',
                 }}
                 labelStyle={{ fontWeight: 'bold' }}
-                formatter={(value) => [`${value} ${selectedSensor?.unit}`, selectedSensor?.name]}
+                 formatter={(value, name) => [`${value} ${selectedSensor?.unit}`, name === 'value' ? 'Actual' : 'Expected']}
               />
-              <Bar dataKey="value" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
-            </BarChart>
+              <Legend />
+              <Line dataKey="value" name="Actual" stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 4 }} />
+              <Line dataKey="expected" name="Expected" stroke="hsl(var(--chart-2))" strokeWidth={2} strokeDasharray="5 5" />
+            </LineChart>
           </ResponsiveContainer>
         </div>
       </CardContent>

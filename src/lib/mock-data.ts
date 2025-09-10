@@ -210,13 +210,15 @@ export const trackPoints: TrackPoint[] = [
   },
 ];
 
+const baseTime = 1722445200000; // A fixed point in time: 2024-07-31 17:00:00 UTC
+
 export const alerts: Alert[] = [
   {
     id: 'alert-1',
     sensorType: 'Rail Temperature',
     value: '45°C',
     severity: 'High',
-    timestamp: Date.now() - 2 * 60 * 1000,
+    timestamp: baseTime - 2 * 60 * 1000, // 2 minutes before baseTime
     trackPointId: 'tp-del-01',
     trackPointName: 'Delhi Junction',
   },
@@ -225,7 +227,7 @@ export const alerts: Alert[] = [
     sensorType: 'Track Alignment',
     value: '3.1mm',
     severity: 'High',
-    timestamp: Date.now() - 5 * 60 * 1000,
+    timestamp: baseTime - 5 * 60 * 1000, // 5 minutes before baseTime
     trackPointId: 'tp-del-01',
     trackPointName: 'Delhi Junction',
   },
@@ -234,7 +236,7 @@ export const alerts: Alert[] = [
     sensorType: 'Vibration',
     value: '0.7m/s²',
     severity: 'Medium',
-    timestamp: Date.now() - 15 * 60 * 1000,
+    timestamp: baseTime - 15 * 60 * 1000, // 15 minutes before baseTime
     trackPointId: 'tp-kol-03',
     trackPointName: 'Kolkata Howrah',
   },
@@ -243,7 +245,7 @@ export const alerts: Alert[] = [
     sensorType: 'Rail Strain',
     value: '350με',
     severity: 'Medium',
-    timestamp: Date.now() - 30 * 60 * 1000,
+    timestamp: baseTime - 30 * 60 * 1000, // 30 minutes before baseTime
     trackPointId: 'tp-kol-03',
     trackPointName: 'Kolkata Howrah',
   },
@@ -252,7 +254,7 @@ export const alerts: Alert[] = [
     sensorType: 'Vibration',
     value: '0.4m/s²',
     severity: 'Low',
-    timestamp: Date.now() - 60 * 60 * 1000,
+    timestamp: baseTime - 60 * 60 * 1000, // 1 hour before baseTime
     trackPointId: 'tp-mum-02',
     trackPointName: 'Mumbai CST',
   },

@@ -44,11 +44,11 @@ import {
 
 import { alerts, trackPoints } from '@/lib/mock-data';
 import { cn } from '@/lib/utils';
-import { formatDistanceToNow } from 'date-fns';
 import { LiveFeedCard } from '@/components/dashboard/live-feed-card';
 import dynamic from 'next/dynamic';
 import 'leaflet/dist/leaflet.css';
 import { useEffect, useState } from 'react';
+import { RelativeTime } from '@/components/dashboard/relative-time';
 
 const InteractiveMap = dynamic(() => import('@/components/dashboard/interactive-map').then(mod => mod.InteractiveMap), {
   ssr: false,
@@ -202,7 +202,9 @@ export default function Dashboard() {
                             alert.severity === 'Low' && 'bg-green-500/80 text-primary-foreground'
                           )} variant="secondary">{alert.severity}</Badge>
                         </TableCell>
-                         <TableCell className="text-right text-muted-foreground text-xs">{formatDistanceToNow(alert.timestamp, { addSuffix: true })}</TableCell>
+                         <TableCell className="text-right text-muted-foreground text-xs">
+                           <RelativeTime timestamp={alert.timestamp} />
+                         </TableCell>
                       </TableRow>
                     ))}
                   </TableBody>

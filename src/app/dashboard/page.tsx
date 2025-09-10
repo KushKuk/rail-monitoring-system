@@ -191,7 +191,7 @@ export default function Dashboard() {
                 <Card className="sm:col-span-2">
                   <CardHeader className="pb-3">
                     <CardTitle className="font-headline">Indian Railways Track Monitoring</CardTitle>
-                    <CardDescription className="max-w-lg text-balance leading-relaxed">
+                    <CardDescription className="text-balance leading-relaxed">
                       Interactive heatmap of anomaly risk across the Indian Railways network.
                     </CardDescription>
                   </CardHeader>
@@ -247,7 +247,7 @@ export default function Dashboard() {
                     <CardTitle className="text-4xl font-headline">
                       {trackPoints.filter(p => p.riskLevel > 0.8).length}
                     </CardTitle>
-                  </Header>
+                  </CardHeader>
                   <CardContent>
                     <div className="text-xs text-muted-foreground">
                       +2 from last month

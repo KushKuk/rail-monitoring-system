@@ -1,5 +1,3 @@
-# Firebase Studio
+Railway monitoring system
 
-This is a NextJS starter in Firebase Studio.
-
-To get started, take a look at src/app/page.tsx.
+Good luck for SIH

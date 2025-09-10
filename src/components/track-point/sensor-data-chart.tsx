@@ -63,7 +63,7 @@ export function SensorDataChart({ trackPoint, sensors, initialSensorId }: Sensor
                 }}
                 labelStyle={{ fontWeight: 'bold' }}
                  formatter={(value, name) => {
-                    const displayName = name === 'value' ? 'Actual' : 'Expected';
+                    const displayName = name;
                     return [`${value} ${selectedSensor?.unit}`, displayName];
                   }}
               />

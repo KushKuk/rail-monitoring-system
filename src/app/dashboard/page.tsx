@@ -118,11 +118,11 @@ export default function Dashboard() {
                 <CardContent>
                   <div className="relative aspect-square w-full">
                     <Image
-                      src="https://picsum.photos/seed/indian-railways-map/800/800"
+                      src="https://picsum.photos/seed/india-railway-network/800/800"
                       alt="Indian Railways Network Map"
                       fill
                       className="object-cover rounded-md"
-                      data-ai-hint="indian railways map"
+                      data-ai-hint="india railway map"
                     />
                     {trackPoints.map((point) => {
                       const riskHue = 120 - (point.riskLevel * 120); // 0 (red) to 120 (green)

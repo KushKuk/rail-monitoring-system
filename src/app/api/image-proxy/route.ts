@@ -10,7 +10,7 @@ export async function GET(request: NextRequest) {
   }
 
   // Basic validation to prevent open redirect vulnerabilities
-  if (!imageUrl.startsWith('https://picsum.photos')) {
+  if (!imageUrl.startsWith('https://picsum.photos') && !imageUrl.startsWith('/')) {
       return new NextResponse('Invalid image URL domain', { status: 400 });
   }
 

@@ -34,7 +34,7 @@ export function LiveFeedCard() {
     try {
       // In a real application, we would capture a frame from the video stream.
       // For this demo, we'll use the placeholder image.
-      const videoFrameDataUri = await imageUrlToDataUrl('https://picsum.photos/600/338');
+      const videoFrameDataUri = await imageUrlToDataUrl('/live-feed-placeholder.png');
       
       const aiResult = await processVideoStreamForAnomalies({
         videoDataUri: videoFrameDataUri,
@@ -70,7 +70,7 @@ export function LiveFeedCard() {
               className="aspect-video w-full rounded-lg object-cover"
               data-ai-hint="train tracks"
               height="338"
-              src="https://picsum.photos/600/338"
+              src="/live-feed-placeholder.png"
               width="600"
             />
           </div>
